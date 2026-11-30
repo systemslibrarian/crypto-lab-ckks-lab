@@ -24,9 +24,6 @@ concurrency:
   group: pages-${{ github.ref }}
   cancel-in-progress: true
 
-env:
-  REVIEWED_FIX: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.before == 'da64072492041622347f60eef56811572c3c4eb0' }}
-
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -35,19 +32,6 @@ jobs:
         with:
           fetch-depth: 2
           persist-credentials: false
-      - name: Verify the reviewed parent and files
-        if: env.REVIEWED_FIX == 'true'
-        run: |
-          set -euo pipefail
-          test "$(git rev-parse HEAD^)" = 'da64072492041622347f60eef56811572c3c4eb0'
-          changed=$(git diff --name-only HEAD^ HEAD -- . ':(exclude).github/workflows/deploy.yml')
-          test "$changed" = "$(printf '%s\n' README.md e2e/accuracy-followup.spec.ts src/main.ts src/style.css)"
-          sha256sum --check <<'SUMS'
-          2142509bf6f59f0a54432670359a0c8515c9da26ee17acbb9f79cd9a7c88c0d9  README.md
-          358e6b0beaa582dfbd8127b4533aecf0f43efd51f3da32a010f89c36a58b81e6  e2e/accuracy-followup.spec.ts
-          48561fa61727a36da90ecb365de521ac32fa7805fa695c28ae8ce0870a4598bf  src/main.ts
-          6b14cf1fccee4b2b5a1bf9efc65ba9b7111476e070aa2047ef397bdcd486b78b  src/style.css
-          SUMS
       - uses: actions/setup-node@v7
         with:
           node-version: 22
@@ -55,32 +39,11 @@ jobs:
       - run: npm ci
       - run: npm run build
       - name: Crypto unit tests (vitest)
-        if: env.REVIEWED_FIX != 'true'
         run: npm test
-      - name: Focused ordinary arithmetic and README checks
-        if: env.REVIEWED_FIX == 'true'
-        run: |
-          npm test -- test/toyCkks.test.ts -t 'canonical embedding|round-trip|encoding trace|homomorphic addition|multiplication \+ rescale|ciphertext operations|inference runs'
-          npm test -- test/readme-claims.test.ts
       - name: Install Playwright browser
-        if: env.REVIEWED_FIX != 'true'
         run: npx playwright install --with-deps chromium
-      - name: Install Chromium for the targeted lesson
-        if: env.REVIEWED_FIX == 'true'
-        run: npx playwright install chromium
       - name: Accessibility gate (axe-core, WCAG A/AA)
-        if: env.REVIEWED_FIX != 'true'
         run: npm run test:a11y
-      - name: Focused round trip, rescale, reflow and axe checks
-        if: env.REVIEWED_FIX == 'true'
-        run: npx --no-install playwright test --project=chromium e2e/accuracy-followup.spec.ts e2e/claims.spec.ts -g 'fresh encryption|closed and keyboard|the round trip returns|the multiply →' --workers=1
-      - name: Compare the complete website with the reviewed build
-        if: env.REVIEWED_FIX == 'true'
-        working-directory: dist
-        run: |
-          set -euo pipefail
-          actual=$(find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | sha256sum)
-          test "${actual%% *}" = 'd6e67c908e0da37637e044443550943a09f7a1a71a6bcd4c46b069cb6ea7e914'
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
