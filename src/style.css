@@ -412,7 +412,7 @@ html[data-theme='light'] .phase-label-orange {
 }
 
 .tooltip-term::after {
-  content: attr(data-tip);
+  content: none;
   position: absolute;
   bottom: 130%;
   left: 50%;
@@ -425,7 +425,7 @@ html[data-theme='light'] .phase-label-orange {
   line-height: 1.4;
   white-space: normal;
   width: max-content;
-  max-width: 280px;
+  max-width: min(280px, calc(100vw - 2rem));
   border-radius: 4px;
   opacity: 0;
   pointer-events: none;
@@ -437,6 +437,7 @@ html[data-theme='light'] .phase-label-orange {
 
 .tooltip-term:hover::after,
 .tooltip-term:focus::after {
+  content: attr(data-tip);
   opacity: 1;
 }
 

@@ -30,6 +30,13 @@ Yes — this is a genuine (toy-parameter) CKKS engine, not a plaintext mock:
 
 Two simplifications are worth naming. Encryption is **symmetric** — `encryptVector` builds `c0 = m - a·s + e` straight from the secret key, and there is no public key in the code; deployed CKKS publishes an RLWE encryption of zero as a public key so that anyone can encrypt. And the modulus chain is powers of two (`2^50 … 2^20`), not the NTT-friendly primes an RNS implementation would use; nothing here depends on `q` being prime, since all arithmetic is plain `BigInt` modular reduction.
 
+Fresh student inputs must leave room for the encryption noise in the centered
+coefficient range. Modular wraparound changes the represented value and cannot
+be interpreted as ordinary approximation. In the
+[full RNS variant](https://doi.org/10.1007/978-3-030-10970-7_16), dropping a prime
+divides the modulus exactly. Rescaling rounds the divided coefficients and
+divides the scale by the actual prime, which can be chosen near the target scale.
+
 The one thing that is deliberately **not** real is security: `n = 8` is far too small to hide anything. Security is set by the (ring degree, ciphertext modulus) *pair*, not by `n` alone — the [Homomorphic Encryption Standard](https://homomorphicencryption.org/standard/) v1.1 (Albrecht et al., 2018) reaches 128-bit classical security at `n = 4096` only for `log q ≤ 109` (ternary secret), rising to `log q ≤ 218` at `n = 8192`. Since a useful CKKS modulus chain needs far more than 109 bits, `n ≥ 8192` is the practical rule of thumb here, not an absolute floor. Toy timings shown in the UI are illustrative, not measured benchmarks.
 
 ## Tests

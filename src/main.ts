@@ -148,7 +148,7 @@ app.innerHTML = `
             </ul>
             <h3>Scale Parameter (Δ)</h3>
             <p data-e1-scale-example>Encode 3.14 at Δ=2<sup>40</sup>: 3.14 × 2<sup>40</sup> ≈ 3,452,466,511,216.6, then rounded to integer.</p>
-            <p>Multiplication grows scale to Δ²; <span class="tooltip-term" tabindex="0" data-tip="Rescaling divides ciphertext coefficients by the scale factor Δ, reducing the scale back to Δ and consuming one modulus level.">rescaling</span> reduces it back toward Δ.</p>
+            <p>Multiplication grows scale to Δ²; <span class="tooltip-term" tabindex="0" data-tip="Rescaling drops a modulus factor, divides and rounds coefficients, and divides the scale by that factor.">rescaling</span> reduces it back toward Δ.</p>
           </div>
           <div>
             <h3>FHE Scheme Comparison</h3>
@@ -396,8 +396,9 @@ app.innerHTML = `
                 still available</strong>, because every multiply must be followed by a rescale that drops one modulus.
                 This toy chain is 2<sup>50</sup>–2<sup>40</sup>–2<sup>30</sup>–2<sup>20</sup>: powers of two, chosen so the
                 arithmetic is readable. Production CKKS instead uses a chain of distinct NTT-friendly <em>primes</em>
-                q<sub>i</sub> ≡ 1 (mod 2n), each ≈ Δ, so the modulus can be held in RNS form and rescaling is an exact
-                division by one prime.
+                q<sub>i</sub> ≡ 1 (mod 2n). Dropping a prime divides the modulus exactly, but rescaling divides
+                and rounds the ciphertext coefficients. It divides the scale by the actual prime. A prime
+                chosen near Δ brings Δ² back near Δ. This toy uses an exact power of two for the scale change.
               </p>
             </div>
             <div class="pipe-block">
@@ -437,7 +438,7 @@ app.innerHTML = `
           <div class="phase-label">C — What just happened</div>
           <p>
             Multiplying two ciphertexts multiplied their underlying polynomials, causing the scale to grow from Δ to Δ².
-            <span class="tooltip-term" tabindex="0" data-tip="Rescaling divides every coefficient by the scale Δ and drops one modulus from the chain (a power of two in this toy; a prime in an RNS library). This is the CKKS mechanism for managing noise growth after multiplication.">Rescaling</span>
+            <span class="tooltip-term" tabindex="0" data-tip="Rescaling drops one factor and divides with rounding: a power of two in this toy or a prime in an RNS implementation.">Rescaling</span>
             divided by Δ and dropped one modulus level, restoring the scale to Δ. Each multiplication-rescale cycle
             consumes one level from the modulus chain. Continuing beyond the available depth requires
             <span class="tooltip-term" tabindex="0" data-tip="Bootstrapping restores capacity for more operations before decryption becomes unreliable. Its cost depends on the method, parameters, precision, batch size and hardware. The 18-second example from 2021 is historical, not a universal latency floor. See the sourced cost comparison in Exhibit 6.">bootstrapping</span>
@@ -855,6 +856,14 @@ for (const checkbox of [reactionPk, reactionC2s, reactionVisible]) checkbox.addE
 // Theme is owned by the shared Crypto Lab header (index.html). This module no
 // longer renders its own toggle, so there is nothing to wire up here.
 
+const outsideFreshRange = 'The encoded coefficients do not fit within the toy modulus with room for encryption noise. Enter smaller values to avoid modular wrap.'
+
+function fitsFreshModulus(values: number[]): boolean {
+  const halfModulus = BigInt(engine.params.modChain[0]) / 2n
+  // The fresh encryption error is at most one in absolute value per coefficient.
+  return engine.encode(values).every(value => value - 1n > -halfModulus && value + 1n < halfModulus)
+}
+
 function readVector(id: string, count: number, feedback: HTMLElement): number[] | null {
   const input = document.getElementById(id) as HTMLInputElement
   const tokens = input.value.split(',').map(token => token.trim())
@@ -868,6 +877,11 @@ function readVector(id: string, count: number, feedback: HTMLElement): number[] 
   if (values.some(v => !Number.isSafeInteger(Math.round(v * engine.params.baseScale)))) {
     input.setAttribute('aria-invalid', 'true')
     feedback.textContent = 'The scaled value exceeds this encoder’s numeric precision. Enter smaller values.'
+    return null
+  }
+  if (!fitsFreshModulus(values)) {
+    input.setAttribute('aria-invalid', 'true')
+    feedback.textContent = outsideFreshRange
     return null
   }
   return values
@@ -888,6 +902,10 @@ const e1Out = document.querySelector('[data-e1-out]') as HTMLElement
   }
   if (!Number.isSafeInteger(Math.round(v * engine.params.baseScale))) {
     e1Out.textContent = 'The scaled value exceeds this encoder’s numeric precision. Enter a smaller number.'
+    return
+  }
+  if (!fitsFreshModulus([v])) {
+    e1Out.textContent = outsideFreshRange
     return
   }
   const ct = engine.encryptVector([v], 'e1')
@@ -1641,19 +1659,15 @@ resetE5()
   reportE5('After multiply+rescale')
 })
 
-// Keep every glossary tooltip inside the viewport. Each one is a ::after box
-// hidden only with opacity, so it occupies layout at all times: at phone width
-// a 280px tooltip centred on a term near the right of a line pushed the whole
-// page sideways (423px at 380px wide once the web fonts load), and one near
-// the left edge was cut off when shown. Shift each into [8, vw - 8] through
-// --tip-dx. Positions move only when line widths do, so re-fit on resize,
-// when fonts finish loading, and when a <details> opens.
+// Closed tooltips generate no box. Fit open tooltips on focus, hover and
+// whenever the surrounding layout changes.
 let tipFrame = 0
 function fitTooltips(): void {
   const terms = Array.from(document.querySelectorAll<HTMLElement>('.tooltip-term'))
   const vw = document.documentElement.clientWidth
   for (const term of terms) term.style.removeProperty('--tip-dx')
   const shifts = terms.map((term) => {
+    if (!term.matches(':hover, :focus')) return 0
     const r = term.getBoundingClientRect()
     // A pseudo-element has no rect of its own; rebuild its border box.
     const tip = getComputedStyle(term, '::after')
@@ -1680,5 +1694,10 @@ function scheduleTooltipFit(): void {
 }
 new ResizeObserver(scheduleTooltipFit).observe(app)
 document.addEventListener('toggle', scheduleTooltipFit, true)
+for (const type of ['pointerover', 'focusin']) {
+  document.addEventListener(type, event => {
+    if (event.target instanceof Element && event.target.closest('.tooltip-term')) scheduleTooltipFit()
+  })
+}
 void document.fonts?.ready.then(scheduleTooltipFit)
 scheduleTooltipFit()
