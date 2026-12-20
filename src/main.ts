@@ -165,7 +165,7 @@ app.innerHTML = `
                 </tbody>
               </table>
             </div>
-            <p><span class="tooltip-term" tabindex="0" data-tip="Ring Learning With Errors — the hard lattice problem underlying CKKS security. Breaking RLWE is believed to be hard even for quantum computers at sufficient parameters.">RLWE</span> foundation: ciphertexts are polynomial pairs (c0, c1) in Z_q[x]/(x<sup>n</sup> + 1).</p>
+            <p><span class="tooltip-term" tabindex="0" data-tip="Ring Learning With Errors — the hard lattice problem underlying CKKS security. Quantum computers exist today. With suitable parameters, this assumption is intended to hold even against a future machine powerful enough to compromise deployed RSA keys.">RLWE</span> foundation: ciphertexts are polynomial pairs (c0, c1) in Z_q[x]/(x<sup>n</sup> + 1).</p>
           </div>
         </div>
 
