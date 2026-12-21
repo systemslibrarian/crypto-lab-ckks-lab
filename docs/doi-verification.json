@@ -1,0 +1,56 @@
+{
+  "checkedUtc": "2026-12-21",
+  "scope": "Bibliographic DOI, author, proceedings and preprint-edition checks for two defining construction papers. No mathematical-code, security-estimate or existing research-note changes; rollout acceptance states unchanged.",
+  "records": [
+    {
+      "catalogId": "CL239",
+      "catalogRowAtCheck": 345,
+      "doi": "10.1007/978-3-319-70694-8_15",
+      "title": "Homomorphic Encryption for Arithmetic of Approximate Numbers",
+      "authors": [
+        "Jung Hee Cheon",
+        "Andrey Kim",
+        "Miran Kim",
+        "Yongsoo Song"
+      ],
+      "year": 2017,
+      "publisher": "Springer International Publishing",
+      "venue": "Advances in Cryptology – ASIACRYPT 2017",
+      "series": "Lecture Notes in Computer Science",
+      "volume": "10624",
+      "crossrefPages": "409-437",
+      "officialFirstOnline": "2017-11-30",
+      "officialSource": "https://link.springer.com/chapter/10.1007/978-3-319-70694-8_15",
+      "crossrefSource": "https://api.crossref.org/works/10.1007/978-3-319-70694-8_15",
+      "editionNote": "The DOI identifies the publisher proceedings chapter. Catalog ID denotes the same work’s earlier preprint entry; file byte identity and page equivalence between preprint and proceedings are not asserted.",
+      "catalogYearAtCheck": 2016,
+      "catalogPagesAtCheck": 23,
+      "catalogSourceAtCheck": "https://eprint.iacr.org/2016/421",
+      "catalogMatch": "Exact work title and first-author match; catalog DOI cell blank. Published chapter metadata verified separately."
+    },
+    {
+      "catalogId": "EP2018-0931",
+      "catalogRowAtCheck": 25557,
+      "doi": "10.1007/978-3-030-10970-7_16",
+      "title": "A Full RNS Variant of Approximate Homomorphic Encryption",
+      "authors": [
+        "Jung Hee Cheon",
+        "Kyoohyung Han",
+        "Andrey Kim",
+        "Miran Kim",
+        "Yongsoo Song"
+      ],
+      "year": 2019,
+      "publisher": "Springer International Publishing",
+      "venue": "Selected Areas in Cryptography – SAC 2018",
+      "series": "Lecture Notes in Computer Science",
+      "volume": "11349",
+      "crossrefPages": "347-368",
+      "officialFirstOnline": "2019-01-13",
+      "officialSource": "https://link.springer.com/chapter/10.1007/978-3-030-10970-7_16",
+      "crossrefSource": "https://api.crossref.org/works/10.1007/978-3-030-10970-7_16",
+      "editionNote": "The DOI identifies the publisher proceedings chapter. Catalog ID denotes the same work’s earlier preprint entry; file byte identity and page equivalence between preprint and proceedings are not asserted.",
+      "catalogMatch": "Exact catalog DOI and work-title match. EP2018-0931 is retained as the catalog’s actual identifier, rather than inventing a CL number."
+    }
+  ]
+}

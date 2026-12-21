@@ -126,3 +126,14 @@ npm run dev
 *Part of the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
 
 *"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
+
+## Further reading
+
+<!-- BEGIN GENERATED FURTHER READING -->
+
+- **Original CKKS construction.** Jung Hee Cheon, Andrey Kim, Miran Kim, Yongsoo Song. Homomorphic Encryption for Arithmetic of Approximate Numbers. Advances in Cryptology – ASIACRYPT 2017, LNCS 10624, Springer, 2017, pp. 409-437. [doi:10.1007/978-3-319-70694-8_15](https://doi.org/10.1007/978-3-319-70694-8_15). This DOI identifies the published 2017 proceedings chapter; the Master Catalog work entry identifies the earlier 2016 preprint.
+- **Full RNS variant.** Jung Hee Cheon, Kyoohyung Han, Andrey Kim, Miran Kim, Yongsoo Song. A Full RNS Variant of Approximate Homomorphic Encryption. Selected Areas in Cryptography – SAC 2018, LNCS 11349, Springer, 2019, pp. 347-368. [doi:10.1007/978-3-030-10970-7_16](https://doi.org/10.1007/978-3-030-10970-7_16). The full RNS variant already linked by the lab. SAC 2018 is the conference name; its proceedings chapter was published in 2019.
+
+<!-- END GENERATED FURTHER READING -->
+
+The page and this list share `src/reading.json`. Run `npm run reading:write` after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records DOI and edition metadata, including the preprint/proceedings distinction. Existing mathematical explanations, security estimates and dated research notes are unchanged.

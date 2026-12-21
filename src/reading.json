@@ -1,0 +1,18 @@
+[
+  {
+    "label": "Original CKKS construction",
+    "citation": "Jung Hee Cheon, Andrey Kim, Miran Kim, Yongsoo Song. Homomorphic Encryption for Arithmetic of Approximate Numbers. Advances in Cryptology – ASIACRYPT 2017, LNCS 10624, Springer, 2017, pp. 409-437.",
+    "doi": "10.1007/978-3-319-70694-8_15",
+    "catalogId": "CL239",
+    "checkedUtc": "2026-12-21",
+    "note": "This DOI identifies the published 2017 proceedings chapter; the Master Catalog work entry identifies the earlier 2016 preprint."
+  },
+  {
+    "label": "Full RNS variant",
+    "citation": "Jung Hee Cheon, Kyoohyung Han, Andrey Kim, Miran Kim, Yongsoo Song. A Full RNS Variant of Approximate Homomorphic Encryption. Selected Areas in Cryptography – SAC 2018, LNCS 11349, Springer, 2019, pp. 347-368.",
+    "doi": "10.1007/978-3-030-10970-7_16",
+    "catalogId": "EP2018-0931",
+    "checkedUtc": "2026-12-21",
+    "note": "The full RNS variant already linked by the lab. SAC 2018 is the conference name; its proceedings chapter was published in 2019."
+  }
+]
