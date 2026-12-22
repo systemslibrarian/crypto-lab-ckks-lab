@@ -1,5 +1,5 @@
 {
-  "checkedUtc": "2026-12-21",
+  "checkedUtc": "2026-12-22T04:12:06.601032+00:00",
   "scope": "Bibliographic DOI, author, proceedings and preprint-edition checks for two defining construction papers. No mathematical-code, security-estimate or existing research-note changes; rollout acceptance states unchanged.",
   "records": [
     {
@@ -51,6 +51,88 @@
       "crossrefSource": "https://api.crossref.org/works/10.1007/978-3-030-10970-7_16",
       "editionNote": "The DOI identifies the publisher proceedings chapter. Catalog ID denotes the same work’s earlier preprint entry; file byte identity and page equivalence between preprint and proceedings are not asserted.",
       "catalogMatch": "Exact catalog DOI and work-title match. EP2018-0931 is retained as the catalog’s actual identifier, rather than inventing a CL number."
+    },
+    {
+      "doi": "10.1007/978-3-319-78381-9_14",
+      "title": "Bootstrapping for Approximate Homomorphic Encryption",
+      "authors": [
+        "Jung Hee Cheon",
+        "Kyoohyung Han",
+        "Andrey Kim",
+        "Miran Kim",
+        "Yongsoo Song"
+      ],
+      "editors": [],
+      "year": 2018,
+      "publisher": "Springer International Publishing",
+      "citation": "Jung Hee Cheon, Kyoohyung Han, Andrey Kim, Miran Kim, Yongsoo Song. Bootstrapping for Approximate Homomorphic Encryption. EUROCRYPT 2018, LNCS 10820, pp. 360–384, 2018.",
+      "officialSource": "https://link.springer.com/chapter/10.1007/978-3-319-78381-9_14",
+      "catalogId": "EP2018-0153",
+      "checkedUtc": "2026-12-22T04:12:06.600514+00:00",
+      "crossrefDoi": "10.1007/978-3-319-78381-9_14",
+      "crossrefSource": "https://api.crossref.org/works/10.1007/978-3-319-78381-9_14",
+      "editionNote": "Published proceedings chapter; catalog preprint year and saved PDF identity are not asserted to be publisher-version equivalent.",
+      "catalogRowAtCheck": 24883,
+      "catalogIdentityStatus": "Exact title and DOI matched to the current catalog on 2026-12-22; the published EUROCRYPT 2018 chapter is selected. Saved preprint and chapter PDF equivalence not asserted."
+    },
+    {
+      "doi": "10.1007/978-3-030-40186-3_16",
+      "title": "Better Bootstrapping for Approximate Homomorphic Encryption",
+      "authors": [
+        "Kyoohyung Han",
+        "Dohyeong Ki"
+      ],
+      "editors": [],
+      "year": 2020,
+      "publisher": "Springer International Publishing",
+      "citation": "Kyoohyung Han, Dohyeong Ki. Better Bootstrapping for Approximate Homomorphic Encryption. CT-RSA 2020, LNCS 12006, pp. 364–390, 2020.",
+      "officialSource": "https://link.springer.com/chapter/10.1007/978-3-030-40186-3_16",
+      "catalogId": "EP2019-0688",
+      "checkedUtc": "2026-12-22T04:12:06.601005+00:00",
+      "crossrefDoi": "10.1007/978-3-030-40186-3_16",
+      "crossrefSource": "https://api.crossref.org/works/10.1007/978-3-030-40186-3_16",
+      "editionNote": "Published proceedings chapter; catalog preprint year and saved PDF identity are not asserted to be publisher-version equivalent.",
+      "catalogRowAtCheck": 20401,
+      "catalogIdentityStatus": "Exact title and DOI matched. Catalog EP2019-0688 identifies the 2019 preprint; reading selects the CT-RSA 2020 chapter. No preprint/chapter PDF equivalence asserted."
     }
-  ]
+  ],
+  "catalogSelection": {
+    "checkedUtc": "2026-12-22T04:12:06.601028+00:00",
+    "method": "Direct fit to the existing construction and secure implementation, preferring original publications and normative standards; venue and catalog review status considered. Bibliographic selection does not confer scientific review credit.",
+    "records": [
+      {
+        "doi": "10.1007/978-3-319-70694-8_15",
+        "catalogId": "CL239",
+        "catalogRowAtCheck": 345,
+        "catalogReviewStatusAtCheck": "Reviewed",
+        "identityStatus": "Catalog CL239 records the 2016 ePrint 2016/421 under the exact construction title with no DOI. The retained reading identifies its published ASIACRYPT 2017 chapter; no PDF equivalence asserted.",
+        "selectionReason": "This DOI identifies the published 2017 proceedings chapter; the Master Catalog work entry identifies the earlier 2016 preprint."
+      },
+      {
+        "doi": "10.1007/978-3-030-10970-7_16",
+        "catalogId": "EP2018-0931",
+        "catalogRowAtCheck": 25557,
+        "catalogReviewStatusAtCheck": "Not reviewed",
+        "identityStatus": "Exact title and DOI matched. The catalog records the 2018 preprint; the retained reading uses the SAC 2018 proceedings chapter published in 2019.",
+        "selectionReason": "The full RNS variant already linked by the lab. SAC 2018 is the conference name; its proceedings chapter was published in 2019."
+      },
+      {
+        "doi": "10.1007/978-3-319-78381-9_14",
+        "catalogId": "EP2018-0153",
+        "catalogRowAtCheck": 24883,
+        "catalogReviewStatusAtCheck": "Not reviewed",
+        "identityStatus": "Exact title and DOI matched to the current catalog on 2026-12-22; the published EUROCRYPT 2018 chapter is selected. Saved preprint and chapter PDF equivalence not asserted.",
+        "selectionReason": "Primary construction reading for refreshing approximate-arithmetic ciphertexts. The lab implements a leveled toy CKKS core and has no bootstrapping; this paper explains the additional machinery needed to move beyond its depth-limited modulus chain."
+      },
+      {
+        "doi": "10.1007/978-3-030-40186-3_16",
+        "catalogId": "EP2019-0688",
+        "catalogRowAtCheck": 20401,
+        "catalogReviewStatusAtCheck": "Not reviewed",
+        "identityStatus": "Exact title and DOI matched. Catalog EP2019-0688 identifies the 2019 preprint; reading selects the CT-RSA 2020 chapter. No preprint/chapter PDF equivalence asserted.",
+        "selectionReason": "Connects full-RNS key switching with a practical approximate-arithmetic bootstrapping implementation. Read alongside the existing RNS-variant paper as an advanced extension; neither full-RNS arithmetic nor bootstrapping is implemented by the toy core."
+      }
+    ]
+  },
+  "enrichmentScope": "Four catalog-linked published DOI readings for the CKKS construction, its existing RNS comparison and clearly identified bootstrapping extensions. Bibliography only; no new algorithms, hardness research or scientific acceptance changes."
 }

@@ -14,5 +14,21 @@
     "catalogId": "EP2018-0931",
     "checkedUtc": "2026-12-21",
     "note": "The full RNS variant already linked by the lab. SAC 2018 is the conference name; its proceedings chapter was published in 2019."
+  },
+  {
+    "label": "CKKS bootstrapping construction",
+    "citation": "Jung Hee Cheon, Kyoohyung Han, Andrey Kim, Miran Kim, Yongsoo Song. Bootstrapping for Approximate Homomorphic Encryption. EUROCRYPT 2018, LNCS 10820, pp. 360–384, 2018.",
+    "doi": "10.1007/978-3-319-78381-9_14",
+    "catalogId": "EP2018-0153",
+    "checkedUtc": "2026-12-22",
+    "note": "Primary construction reading for refreshing approximate-arithmetic ciphertexts. The lab implements a leveled toy CKKS core and has no bootstrapping; this paper explains the additional machinery needed to move beyond its depth-limited modulus chain."
+  },
+  {
+    "label": "Full-RNS bootstrapping implementation",
+    "citation": "Kyoohyung Han, Dohyeong Ki. Better Bootstrapping for Approximate Homomorphic Encryption. CT-RSA 2020, LNCS 12006, pp. 364–390, 2020.",
+    "doi": "10.1007/978-3-030-40186-3_16",
+    "catalogId": "EP2019-0688",
+    "checkedUtc": "2026-12-22",
+    "note": "Connects full-RNS key switching with a practical approximate-arithmetic bootstrapping implementation. Read alongside the existing RNS-variant paper as an advanced extension; neither full-RNS arithmetic nor bootstrapping is implemented by the toy core."
   }
 ]
