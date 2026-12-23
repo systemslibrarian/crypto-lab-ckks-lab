@@ -102,6 +102,18 @@ app.innerHTML = `
       </div>
     </section>
 
+    <!-- ── Exhibit strip ──────────────────────────────────── -->
+    <nav class="exhibit-strip" aria-label="Exhibits">
+      <ol role="list">
+        <li><a class="exhibit-strip-item" href="#exhibit-1"><span class="exhibit-strip-num" aria-hidden="true">01</span> Encrypt a Number, Compute on It, Get It Back</a></li>
+        <li><a class="exhibit-strip-item" href="#exhibit-2"><span class="exhibit-strip-num" aria-hidden="true">02</span> Encode, Encrypt, Add, Decrypt</a></li>
+        <li><a class="exhibit-strip-item" href="#exhibit-3"><span class="exhibit-strip-num" aria-hidden="true">03</span> Homomorphic Multiplication and Rescaling</a></li>
+        <li><a class="exhibit-strip-item" href="#exhibit-4"><span class="exhibit-strip-num" aria-hidden="true">04</span> Encrypted Neural Network Inference</a></li>
+        <li><a class="exhibit-strip-item" href="#exhibit-5"><span class="exhibit-strip-num" aria-hidden="true">05</span> Precision, Scale, and Error Accumulation</a></li>
+        <li><a class="exhibit-strip-item" href="#exhibit-6"><span class="exhibit-strip-num" aria-hidden="true">06</span> The FHE Trilogy</a></li>
+      </ol>
+    </nav>
+
     <!-- ── Exhibits ───────────────────────────────────────── -->
     <main class="exhibits" id="main-content" aria-label="Six CKKS exhibits">
 
@@ -723,7 +735,6 @@ app.innerHTML = `
           </nav>
         </div>
       </section>
-    </main>
 
     <!-- ── Threat Model & Security ────────────────────────── -->
     <section class="threat-model" aria-labelledby="threat-heading">
@@ -810,6 +821,7 @@ app.innerHTML = `
         <li>HEAAN (Seoul National University) — <a href="https://github.com/snucrypto/HEAAN" target="_blank" rel="noopener noreferrer">github.com/snucrypto/HEAAN</a></li>
       </ol>
     </section>
+    </main>
 
   </div>
 `
@@ -1701,3 +1713,29 @@ for (const type of ['pointerover', 'focusin']) {
 }
 void document.fonts?.ready.then(scheduleTooltipFit)
 scheduleTooltipFit()
+
+// ── Exhibit strip: underline the exhibit being read ────────
+const stripLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('.exhibit-strip-item'))
+const stripTargets = stripLinks.map(link => document.getElementById(link.hash.slice(1)))
+let stripFrame = 0
+function markCurrentExhibit(): void {
+  stripFrame = 0
+  // An exhibit is current once its top has passed just under the sticky top bar.
+  const line = (document.querySelector('.cl-topbar')?.getBoundingClientRect().bottom ?? 0) + 32
+  let current = -1
+  stripTargets.forEach((target, i) => {
+    if (target && target.getBoundingClientRect().top <= line) current = i
+  })
+  // Past the end of the last exhibit, no cell is current.
+  const last = stripTargets[stripTargets.length - 1]
+  if (current === stripTargets.length - 1 && last && last.getBoundingClientRect().bottom < line) current = -1
+  stripLinks.forEach((link, i) => {
+    if (i === current) link.setAttribute('aria-current', 'true')
+    else link.removeAttribute('aria-current')
+  })
+}
+window.addEventListener('scroll', () => {
+  if (!stripFrame) stripFrame = requestAnimationFrame(markCurrentExhibit)
+}, { passive: true })
+window.addEventListener('resize', markCurrentExhibit)
+markCurrentExhibit()
