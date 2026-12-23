@@ -32,12 +32,12 @@
     "note": "Connects full-RNS key switching with a practical approximate-arithmetic bootstrapping implementation. Read alongside the existing RNS-variant paper as an advanced extension; neither full-RNS arithmetic nor bootstrapping is implemented by the toy core."
   },
   {
-    "label": "Key recovery from CKKS decryptions",
+    "label": "Passive key recovery on CKKS",
     "citation": "Baiyu Li, Daniele Micciancio. On the Security of Homomorphic Encryption on Approximate Numbers. Advances in Cryptology – EUROCRYPT 2021, Springer, 2021, pp. 648–677.",
     "doi": "10.1007/978-3-030-77870-5_23",
     "catalogId": "EP2020-1533",
     "checkedUtc": "2026-12-23",
-    "note": "Passive attacks that recover the CKKS secret key with high probability from decrypted results, run against HEAAN, SEAL, HElib and PALISADE on computations such as means, variances and series approximations. It is where approximate-decryption (IND-CPA^D) leakage begins: the small error this lab shows in every decrypted slot is not safe to hand to an untrusted party."
+    "note": "Passive attacks against CKKS that lead to complete key recovery with high probability, implemented against HEAAN, SEAL, HElib and PALISADE while computing means, variances and Maclaurin-series approximations of the logistic and exponential functions. The USENIX Security 2024 paper below builds on it; together they show the approximate-decryption leakage that the README's What Can Go Wrong list warns about when decrypted results are shared."
   },
   {
     "label": "Key recovery despite average-case noise flooding",
@@ -64,6 +64,6 @@
     "doi": "10.1007/978-3-030-77287-1_2",
     "catalogId": "EP2019-0939",
     "checkedUtc": "2026-12-23",
-    "note": "The community standard for RLWE-based homomorphic encryption parameters, with tables of the largest ciphertext modulus each ring degree allows at a given security level. The page's figures (128-bit classical security at n = 4096 only for log q ≤ 109, and log q ≤ 218 at n = 8192) come from those tables, and they are why this lab's n = 8 hides nothing."
+    "note": "The 2021 book chapter of the Homomorphic Encryption Standard, whose v1.1 security figures the page quotes: 128-bit classical security at n = 4096 only for log q ≤ 109, and at n = 8192 for log q ≤ 218. Those limits are why this lab's n = 8 hides nothing."
   }
 ]
