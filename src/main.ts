@@ -23,6 +23,18 @@ app.innerHTML = `
       </aside>
     </header>
 
+    <!-- ── Exhibit strip ──────────────────────────────────── -->
+    <nav class="exhibit-strip" aria-label="Exhibits">
+      <ol role="list">
+        <li><a class="exhibit-strip-item" href="#exhibit-1"><span class="exhibit-strip-num" aria-hidden="true">01</span> Encrypt a Number, Compute on It, Get It Back</a></li>
+        <li><a class="exhibit-strip-item" href="#exhibit-2"><span class="exhibit-strip-num" aria-hidden="true">02</span> Encode, Encrypt, Add, Decrypt</a></li>
+        <li><a class="exhibit-strip-item" href="#exhibit-3"><span class="exhibit-strip-num" aria-hidden="true">03</span> Homomorphic Multiplication and Rescaling</a></li>
+        <li><a class="exhibit-strip-item" href="#exhibit-4"><span class="exhibit-strip-num" aria-hidden="true">04</span> Encrypted Neural Network Inference</a></li>
+        <li><a class="exhibit-strip-item" href="#exhibit-5"><span class="exhibit-strip-num" aria-hidden="true">05</span> Precision, Scale, and Error Accumulation</a></li>
+        <li><a class="exhibit-strip-item" href="#exhibit-6"><span class="exhibit-strip-num" aria-hidden="true">06</span> The FHE Trilogy</a></li>
+      </ol>
+    </nav>
+
     <!-- ── Narrative Introduction ──────────────────────────── -->
     <section class="narrative-intro">
       <p class="narrative-scenario">
@@ -101,18 +113,6 @@ app.innerHTML = `
         <div class="flow-step"><strong>Decode</strong><br>≈ Result</div>
       </div>
     </section>
-
-    <!-- ── Exhibit strip ──────────────────────────────────── -->
-    <nav class="exhibit-strip" aria-label="Exhibits">
-      <ol role="list">
-        <li><a class="exhibit-strip-item" href="#exhibit-1"><span class="exhibit-strip-num" aria-hidden="true">01</span> Encrypt a Number, Compute on It, Get It Back</a></li>
-        <li><a class="exhibit-strip-item" href="#exhibit-2"><span class="exhibit-strip-num" aria-hidden="true">02</span> Encode, Encrypt, Add, Decrypt</a></li>
-        <li><a class="exhibit-strip-item" href="#exhibit-3"><span class="exhibit-strip-num" aria-hidden="true">03</span> Homomorphic Multiplication and Rescaling</a></li>
-        <li><a class="exhibit-strip-item" href="#exhibit-4"><span class="exhibit-strip-num" aria-hidden="true">04</span> Encrypted Neural Network Inference</a></li>
-        <li><a class="exhibit-strip-item" href="#exhibit-5"><span class="exhibit-strip-num" aria-hidden="true">05</span> Precision, Scale, and Error Accumulation</a></li>
-        <li><a class="exhibit-strip-item" href="#exhibit-6"><span class="exhibit-strip-num" aria-hidden="true">06</span> The FHE Trilogy</a></li>
-      </ol>
-    </nav>
 
     <!-- ── Exhibits ───────────────────────────────────────── -->
     <main class="exhibits" id="main-content" aria-label="Six CKKS exhibits">
