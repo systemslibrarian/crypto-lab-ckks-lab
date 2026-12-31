@@ -611,15 +611,16 @@ app.innerHTML = `
 
         <div class="phase-label">A — What you're about to do</div>
         <p class="exhibit-intro">
-          You will watch precision degrade in real time as you perform repeated operations on an encrypted value.
-          Each addition slightly increases noise; each multiplication+rescale costs a precision bit.
-          This is the fundamental constraint that limits CKKS computation depth.
+          You will measure the precision of an encrypted value as you add to it and multiply it.
+          Noise generally accumulates across homomorphic evaluation, and a multiplication usually costs more than an addition.
+          Each multiplication also spends one level of the modulus chain, which is what limits CKKS computation depth.
         </p>
 
         <div class="exhibit-section">
           <div class="phase-label">B — Interactive demo</div>
-          <p class="note">Starting value: π (3.14159265358979). Track how correct digits decrease with each operation.
-            Adds are unlimited; multiplies are not — each one spends a level, and this toy chain only has three to spend.</p>
+          <p class="note">Starting value: π (3.14159265358979). Watch the correct-digit count after each operation: it comes from fresh random keys and noise, so it is
+            stochastic and need not fall at every step. Adds spend no modulus level (they still add noise); multiplies each spend one,
+            and this toy chain only has three to spend.</p>
           <div class="row" role="group" aria-label="Exhibit 5 controls">
             <button class="action" data-e5-reset>Reset π</button>
             <button class="action" data-e5-add>Add 0.125</button>
@@ -641,7 +642,8 @@ app.innerHTML = `
           <p>
             <strong>Encoding error</strong> is ~1/Δ (limited by how finely we quantize reals to integers).
             <strong>RLWE noise</strong> adds stochastic error during encryption.
-            Each <strong>rescaling</strong> loses additional precision bits by dividing coefficients.
+            Each <strong>rescaling</strong> divides the signal and the noise together, drops one modulus level and restores the scale;
+            it adds a small rounding error, not a fixed number of lost bits.
             Two distinct things end a CKKS computation, and they fail differently: noise growing until it swamps the
             signal (a gradual loss of correct digits, which is what the meter above tracks), and the modulus chain
             running out (an abrupt cliff — no modulus is left to rescale into, so the next product wraps around q and
